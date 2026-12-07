@@ -9,7 +9,8 @@ const publicAML = new PublicAML();
 
 function App() {
   const [address, setAddress] = useState('');
-  const [risk, setRisk] = useState(0);
+  const [result, setResult] = useState(null);
+  const [status, setStatus] = useState('idle');
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -17,8 +18,19 @@ function App() {
     const walletAddress = address.trim();
     if (!walletAddress) return;
 
-    const score = await publicAML.risk(walletAddress);
-    setRisk(score);
+    setStatus('loading');
+
+    try {
+      const score = await publicAML.risk(walletAddress);
+      if (score === null) {
+        setStatus('no data')
+      } else {
+        setResult({address: walletAddress, score});
+        setStatus('result');
+      }
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -30,7 +42,7 @@ function App() {
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
         <div>
-          <h1>ChainScore</h1>
+          <h2>ChainScore</h2>
           <p>Enter blockchain wallet address and get risk score of interacting with it.</p>
           <p>Supports multiple chains.</p>
         </div>
@@ -43,9 +55,16 @@ function App() {
               onChange={(event) => setAddress(event.target.value)}
               required
             />
-            <button type="submit">Check address</button>
+            <button type="submit" disabled={status === 'loading'}>Check address</button>
           </div>
-          {risk !== null && <p>Risk score: {risk}</p>}
+          <div role="status">
+            {status === 'loading' && <p>Checking address…</p>}
+            {status === 'result' && (
+              <p>Risk score for {result.address}: {result.score}</p>
+            )}
+            {status === 'no data' && <p>No data for this address.</p>}
+            {status === 'error' && <p>Couldn’t check this address. Try again.</p>}
+          </div>
         </form>
       </section>
     </>
