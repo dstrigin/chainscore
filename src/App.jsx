@@ -1,7 +1,4 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 import { PublicAML } from './api/publicaml'
 
@@ -36,7 +33,7 @@ function App() {
   return (
     <>
       <section id="center">
-        <img src="/chainscore-hero.svg" width="144" height="144" alt="" />
+        <img src={`${import.meta.env.BASE_URL}chainscore-hero.svg`} width="144" height="144" alt="" />
         <h1>ChainScore</h1>
         <form className="wallet-form" onSubmit={handleSubmit}>
           <label htmlFor="wallet-address">Wallet address</label>
