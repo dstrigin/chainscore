@@ -36,16 +36,8 @@ function App() {
   return (
     <>
       <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h2>ChainScore</h2>
-          <p>Enter blockchain wallet address and get risk score of interacting with it.</p>
-          <p>Supports multiple chains.</p>
-        </div>
+        <img src="/chainscore-hero.svg" width="144" height="144" alt="" />
+        <h1>ChainScore</h1>
         <form className="wallet-form" onSubmit={handleSubmit}>
           <label htmlFor="wallet-address">Wallet address</label>
           <div className="wallet-row">

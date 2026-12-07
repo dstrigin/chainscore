@@ -2,6 +2,12 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  width: min(100%, 34rem);
+  text-align: left;
+}
+
+.wallet-form [role="status"] {
+  overflow-wrap: anywhere;
 }
 
 .wallet-row {
@@ -12,6 +18,51 @@
 .wallet-row input {
   flex: 1;
   min-width: 0;
+}
+
+.wallet-row input,
+.wallet-row button {
+  min-height: 2.75rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+.wallet-row input {
+  background: var(--bg);
+  color: var(--text-h);
+  border-color: var(--border);
+  font-family: var(--mono);
+  font-size: 1rem;
+}
+
+.wallet-row button {
+  background: #10232d;
+  color: #a4f5dc;
+  border-color: #30796d;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wallet-row button:hover:not(:disabled) {
+  background: #194d51;
+}
+
+.wallet-row button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.wallet-row :is(input, button):focus-visible {
+  outline: 2px solid #168779;
+  outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+  .wallet-row {
+    flex-direction: column;
+  }
 }
 
 .hero {
