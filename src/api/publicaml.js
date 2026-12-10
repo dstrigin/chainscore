@@ -1,8 +1,9 @@
 const ethereumAddressPattern = /^0x[0-9a-f]{40}$/i;
+const apiBaseUrl = (import.meta.env?.VITE_PUBLICAML_API_BASE_URL ?? '').replace(/\/+$/, '');
 
 class PublicAML {
     async risk(address) {
-        const url = '/api/publicaml/enrich';
+        const url = `${apiBaseUrl}/api/publicaml/enrich`;
 
         const res = await fetch(url, {
         method: 'POST',
@@ -28,7 +29,7 @@ class PublicAML {
     }
 
     async addressTransactions(address, signal) {
-        const res = await fetch('/api/publicaml/address-transactions', {
+        const res = await fetch(`${apiBaseUrl}/api/publicaml/address-transactions`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ address, chain: 'ETH', limit: 25, offset: 0 }),
