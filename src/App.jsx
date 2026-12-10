@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import './App.css'
-import { PublicAML } from './api/publicaml'
+import { ethereumAddressPattern, PublicAML } from './api/publicaml'
 
 const publicAML = new PublicAML();
 
@@ -19,12 +20,8 @@ function App() {
 
     try {
       const score = await publicAML.risk(walletAddress);
-      if (score === null) {
-        setStatus('no data')
-      } else {
-        setResult({address: walletAddress, score});
-        setStatus('result');
-      }
+      setResult({address: walletAddress, score});
+      setStatus('result');
     } catch {
       setStatus('error')
     }
@@ -49,11 +46,15 @@ function App() {
           <div role="status">
             {status === 'loading' && <p>Checking address…</p>}
             {status === 'result' && (
-              <p>Risk score for {result.address}: {result.score}</p>
+              result.score === null
+                ? <p>No data for this address.</p>
+                : <p>Risk score for {result.address}: {result.score}</p>
             )}
-            {status === 'no data' && <p>No data for this address.</p>}
             {status === 'error' && <p>Couldn’t check this address. Try again.</p>}
           </div>
+          {status === 'result' && ethereumAddressPattern.test(result.address) && (
+            <Link to={`/transactions/${result.address}`}>View transactions</Link>
+          )}
         </form>
       </section>
     </>
