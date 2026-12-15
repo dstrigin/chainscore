@@ -1,0 +1,94 @@
+.wallet-details-page {
+  box-sizing: border-box;
+  width: min(100%, var(--page-width));
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  text-align: left;
+  line-height: 1.25;
+  color: var(--screen-muted);
+}
+
+.wallet-details-page :is(h1, h2, h3, dt) {
+  color: var(--screen-ink);
+}
+
+.wallet-details-page a {
+  color: var(--screen-accent);
+}
+
+.wallet-details-page h1 {
+  margin-bottom: 0.5rem;
+}
+
+.transaction-address {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.wallet-details-page > p {
+  margin-bottom: 1.5rem;
+}
+
+.wallet-details-page > section + section {
+  margin-top: 2rem;
+}
+
+.wallet-evidence {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--screen-line);
+  border-radius: 0.75rem;
+  background: var(--screen-panel);
+  overflow-wrap: anywhere;
+}
+
+.wallet-evidence h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.wallet-evidence :is(dl, ul) {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.wallet-evidence ul {
+  padding-inline-start: 1rem;
+}
+
+.wallet-evidence :is(li + li, dl > div + div) {
+  margin-top: 0.45rem;
+}
+
+.wallet-evidence dt {
+  text-transform: capitalize;
+}
+
+.wallet-evidence dd {
+  margin: 0;
+}
+
+.transaction-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.875rem;
+}
+
+.transaction-table caption {
+  text-align: left;
+  padding-bottom: 0.5rem;
+}
+
+.transaction-table :is(th, td) {
+  padding: 0.65rem 0.35rem;
+  border-bottom: 1px solid var(--screen-line);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.transaction-table th:nth-child(2) {
+  width: 28%;
+}
