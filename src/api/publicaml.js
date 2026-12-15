@@ -2,30 +2,28 @@ const ethereumAddressPattern = /^0x[0-9a-f]{40}$/i;
 const apiBaseUrl = (import.meta.env?.VITE_PUBLICAML_API_BASE_URL ?? '').replace(/\/+$/, '');
 
 class PublicAML {
-    async risk(address) {
+    async enrich(address, signal) {
         const url = `${apiBaseUrl}/api/publicaml/enrich`;
 
         const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            addresses: [{ wallet_address: address, chain: 'ETH' }],
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                addresses: [{ wallet_address: address, chain: 'ETH' }],
             }),
+            signal,
         });
 
         if (!res.ok) {
             throw new Error(`ERROR! Response status: ${res.status}`);
         }
 
-        const { entities } = await res.json()
-        const e = entities[0] // absent = not_found: no data, which is not "clean"
-
-        if (e) {
-            console.log(e.risk.score)
-            return e.risk.score
-        } else {
-            return null
+        const { entities } = await res.json();
+        if (!Array.isArray(entities)) {
+            throw new Error('Invalid enrichment response');
         }
+
+        return entities[0] ?? null;
     }
 
     async addressTransactions(address, signal) {

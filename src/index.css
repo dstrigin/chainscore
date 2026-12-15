@@ -4,6 +4,13 @@
   --bg: #fff;
   --border: #e5e4e7;
   --code-bg: #f4f3ec;
+  --screen-bg: #f0f3ed;
+  --screen-panel: #fcfdf9;
+  --screen-ink: #172a26;
+  --screen-muted: #495e55;
+  --screen-line: #cdd8cf;
+  --screen-accent: #1c6855;
+  --screen-focus: #227e66;
   --accent: #aa3bff;
   --accent-bg: rgba(170, 59, 255, 0.1);
   --accent-border: rgba(170, 59, 255, 0.5);
@@ -37,6 +44,13 @@
     --bg: #16171d;
     --border: #2e303a;
     --code-bg: #1f2028;
+    --screen-bg: #15211d;
+    --screen-panel: #1a2924;
+    --screen-ink: #eff8ef;
+    --screen-muted: #b3c9bd;
+    --screen-line: #394e44;
+    --screen-accent: #9cdbc0;
+    --screen-focus: #a2edcd;
     --accent: #c084fc;
     --accent-bg: rgba(192, 132, 252, 0.15);
     --accent-border: rgba(192, 132, 252, 0.5);
@@ -55,11 +69,9 @@ body {
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
+  --page-width: 1126px;
+  background: var(--screen-bg);
   text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
